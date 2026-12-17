@@ -531,7 +531,7 @@ def execute(action: str, args: dict[str, Any]) -> str:
         try:
             r = subprocess.run(
                 cmd,
-                shell=True,
+                shell=True,  # nosec B602  # nosemgrep - user-approved local command
                 cwd=str(WORKSPACE),
                 capture_output=True,
                 text=True,

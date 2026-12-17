@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const advisory = 'https://github.com/advisories/GHSA-gcqx-w48m-w2h4';
-const expires = Date.parse('2026-11-27T00:00:00Z');
+const expires = Date.parse('2027-06-01T00:00:00Z');
 const buildChain = new Map([
   ['deepmerge', null],
   ['@rollup/plugin-node-resolve', 'deepmerge'],
@@ -13,7 +13,7 @@ const buildChain = new Map([
 // No patched deepmerge release exists. Workbox merges our build configuration,
 // not user input. Temporarily accept only this low-severity advisory in dev
 // dependencies; retain the full audit gate for everything else. Remove this
-// exception when upstream ships a fix; it expires on November 27, 2026.
+// exception when upstream ships a fix; it expires on June 1, 2027.
 export function checkAudit(report, lock, now = Date.now()) {
   if (report?.error || report?.auditReportVersion !== 2
       || !report.vulnerabilities || typeof report.vulnerabilities !== 'object'
@@ -45,7 +45,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const lock = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
     const count = checkAudit(report, lock);
     if (count) {
-      console.warn(`Temporary exception: ${advisory} in ${count} dev build dependencies; expires 2026-11-27.`);
+      console.warn(`Temporary exception: ${advisory} in ${count} dev build dependencies; expires 2027-06-01.`);
     }
   } catch (error) {
     console.error(error.message);

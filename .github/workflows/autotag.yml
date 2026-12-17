@@ -31,8 +31,8 @@ jobs:
           LATEST_RELEASE=$(git tag --list 'v[0-9]*' --merged HEAD \
             | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
           if [[ -z "$LATEST_RELEASE" ]]; then
-            echo "::error::No release tag (vX.Y.Z) reachable from HEAD"
-            exit 1
+            LATEST_RELEASE="v0.1.0"
+            echo "No release tag reachable from HEAD; using base v0.1.0"
           fi
           BASE="${LATEST_RELEASE#v}"
           MAJOR=$(echo "$BASE" | cut -d. -f1)

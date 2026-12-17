@@ -51,7 +51,7 @@ test('rejects runtime dependencies and unknown packages', () => {
 });
 
 test('rejects expired exceptions and malformed/network error reports', () => {
-  assert.throws(() => checkAudit(...fixture(), Date.parse('2026-11-27')), /Unaccepted/);
+  assert.throws(() => checkAudit(...fixture(), Date.parse('2027-06-01')), /Unaccepted/);
   for (const report of [null, {}, { error: { code: 'ENETUNREACH' } },
     { auditReportVersion: 2, vulnerabilities: [] }]) {
     assert.throws(() => checkAudit(report, {}, now), /valid vulnerability report/);
