@@ -60,7 +60,7 @@ const PRESET_OPTIONS = [
   { id: 'gemini-neon', label: 'Gemini Neon' },
   { id: 'chatgpt-astra-6-3', label: 'ChatGPT-Astra-6.3' },
   { id: 'chatgpt-astra-6', label: 'ChatGPT-Astra-6' },
-  { id: 'claude-code', label: 'Claude Code' },
+  { id: 'bennu-code', label: 'Bennu Code' },
 ];
 
 /** Cloud provider definitions */
@@ -1240,7 +1240,7 @@ export function CommandPalette() {
         </div>
       ) : !selectedPreset ? (
         <div className="text-[11px]" style={{ color: 'var(--color-text-secondary)' }}>
-          Choose an assistant preset — Gemini, Gemini Neon, ChatGPT-Astra-6.3, ChatGPT-Astra-6 or Claude Code — to find matching modules on Hugging Face and see which fit this system.
+          Choose an assistant preset — Gemini, Gemini Neon, ChatGPT-Astra-6.3, ChatGPT-Astra-6 or Bennu Code — to find matching modules on Hugging Face and see which fit this system.
         </div>
       ) : (
         <div data-testid={`preset-panel-${selectedPreset.id}`}>
@@ -1320,7 +1320,7 @@ export function CommandPalette() {
         </button>
       </div>
       <ol className="text-[11px] leading-relaxed pl-4 list-decimal" style={{ color: 'var(--color-text-secondary)' }}>
-        <li>Or pick an assistant preset (Gemini, Gemini Neon, ChatGPT-Astra-6.3, ChatGPT-Astra-6, Claude Code) at the top — Bennu checks this system's CPU/RAM and recommends matching Hugging Face modules that fit.</li>
+        <li>Or pick an assistant preset (Gemini, Gemini Neon, ChatGPT-Astra-6.3, ChatGPT-Astra-6, Bennu Code) at the top — Bennu checks this system's CPU/RAM and recommends matching Hugging Face modules that fit.</li>
         <li>Pick a category chip on Hugging Face (Coding, Reasoning, Vision, Chat, Embedding, Small (CPU), Strata picks), use the automatic scan for top/largest modules, choose a model below, or paste any Ollama name or Hugging Face link (e.g. <code>hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M</code>).</li>
         <li>Press Download — the button and the sidebar corner show a live progress bar with size, speed and ETA.</li>
         <li>Wait for “Installed”; the new model is selected automatically and queued downloads run one by one.</li>

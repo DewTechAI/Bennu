@@ -1,7 +1,7 @@
 """Assistant presets, Hugging Face module discovery and local system check.
 
 The download tab can select an assistant preset (Gemini, Gemini Neon,
-ChatGPT-Astra-6.3, ChatGPT-Astra-6 or Claude Code). Each preset searches
+ChatGPT-Astra-6.3, ChatGPT-Astra-6 or Bennu Code). Each preset searches
 Hugging Face for matching GGUF modules, inspects the local machine (CPU cores,
 RAM and GPU), and marks which modules fit. Matching repositories are community
 uploads found on Hugging Face; they are not official Google, OpenAI or
@@ -86,12 +86,12 @@ PRESETS: list[dict[str, Any]] = [
         ),
     },
     {
-        "id": "claude-code",
-        "label": "Claude Code",
-        "queries": ["Claude Code GGUF", "claude gguf"],
+        "id": "bennu-code",
+        "label": "Bennu Code",
+        "queries": ["Bennu Code GGUF", "coding gguf"],
         "note": (
-            "Community Claude-distilled and coding GGUF uploads found on Hugging Face. "
-            "Official Anthropic Claude weights are not published on Hugging Face."
+            "Community coding GGUF uploads found on Hugging Face, matched by "
+            "coding model names and curated for Bennu Code."
         ),
     },
 ]
@@ -229,7 +229,7 @@ _CURATED: dict[str, list[dict[str, Any]]] = {
             "desc": "Gemini 3 Pro Qwen3.5 35B-A3B — community i1 GGUF",
         },
     ],
-    "claude-code": [
+    "bennu-code": [
         {
             "repo": "mradermacher/LFM-3-Coder-Claude-Distill-GGUF",
             "files": [
@@ -282,7 +282,7 @@ _CURATED: dict[str, list[dict[str, Any]]] = {
             ],
             "downloads": 5662,
             "likes": 17,
-            "desc": "Qwen3.5 9B Claude Code — community coding GGUF",
+            "desc": "Qwen3.5 9B coding model — community GGUF",
         },
     ],
 }
