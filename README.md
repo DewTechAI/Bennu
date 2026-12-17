@@ -20,10 +20,26 @@ Bennu is a voice-first AI assistant that runs on your computer. It combines:
 
 - a **desktop orb** and tray app,
 - a **sci-fi HUD** with live transcript,
-- **local models** via Ollama / llama.cpp, and
+- **local GGUF models** with a built-in downloader, and
 - **cloud models** through your own API keys or OpenRouter/NVIDIA free tiers.
 
 It listens only on **127.0.0.1** (loopback) by default, redacts secrets before sending anything to a model, and asks for explicit approval before risky actions.
+
+---
+
+## Screenshots
+
+| Chat HUD | Voice Mode |
+|---|---|
+| ![Bennu chat HUD](assets/screenshots/hud-home.png) | ![Bennu Voice Mode](assets/screenshots/voice-mode.png) |
+
+| Hugging Face modules | Assistant presets (Codex) |
+|---|---|
+| ![Hugging Face modules with download sizes](assets/screenshots/models-huggingface.png) | ![Assistant presets with matching modules](assets/screenshots/models-presets.png) |
+
+| Settings | Dashboard |
+|---|---|
+| ![Bennu settings](assets/screenshots/settings.png) | ![Bennu dashboard](assets/screenshots/dashboard.png) |
 
 ---
 
@@ -83,7 +99,7 @@ It listens only on **127.0.0.1** (loopback) by default, redacts secrets before s
 | Python | 3.11 – 3.13 |
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | Python package manager |
 | [Node.js](https://nodejs.org) 22+ | HUD frontend |
-| [Ollama](https://ollama.com/download) | Local models (optional but recommended) |
+| Git | To clone the repository |
 | A microphone | For voice |
 
 ---
@@ -97,29 +113,100 @@ uv sync --extra desktop --extra voice --extra ultron-desktop --extra browser
 cd frontend && npm install && npm run build && cd ..
 ```
 
-On Windows, `Start Bennu.cmd` starts the background app and opens the HUD.
+Drop `--extra ultron-desktop` if you only need the server + browser HUD.
 
 ---
 
 ## Run
 
-**Windows (desktop app with orb + tray):**
+### Windows run guide
 
-```powershell
-.venv\Scripts\pythonw.exe -m ultron.ultron_desktop --open
-```
+1. Install [Python 3.11–3.13](https://www.python.org/downloads/), [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js 22+](https://nodejs.org) and [Git](https://git-scm.com/download/win).
+2. Open **PowerShell** and install Bennu:
 
-or double-click **`Start Bennu.cmd`**.
+   ```powershell
+   git clone https://github.com/DewTechAI/Bennu.git
+   cd Bennu
+   uv sync --extra desktop --extra voice --extra ultron-desktop --extra browser
+   cd frontend
+   npm install
+   npm run build
+   cd ..
+   ```
 
-**Any OS (server + HUD):**
+3. Start the desktop app (tray icon + floating orb + HUD):
 
-```bash
-uv run ultron gui
-```
+   ```powershell
+   .venv\Scripts\pythonw.exe -m ultron.ultron_desktop --open
+   ```
 
-Open **http://localhost:5173/ultron** (dev) or **http://127.0.0.1:8000/ultron** (served build).
+   or double-click **`Start Bennu.cmd`**.
+4. Or run the server + HUD without the orb:
 
-**Talk to Bennu:** say **"Bennu"**, then your question — or click the core in the HUD.
+   ```powershell
+   uv run ultron gui
+   ```
+
+   Open **http://localhost:5173/ultron** (dev) or **http://127.0.0.1:8000/ultron** (served build).
+5. Say **"Bennu"**, then your question — or click the core in the HUD.
+
+### Linux run guide
+
+1. Install Python 3.11+, `uv`, Node.js 22+ and Git (for Debian/Ubuntu):
+
+   ```bash
+   sudo apt install python3 python3-venv git nodejs npm
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+2. Clone and install Bennu:
+
+   ```bash
+   git clone https://github.com/DewTechAI/Bennu.git
+   cd Bennu
+   uv sync --extra desktop --extra voice --extra ultron-desktop --extra browser
+   cd frontend && npm install && npm run build && cd ..
+   ```
+
+3. Start the server + HUD:
+
+   ```bash
+   uv run ultron gui
+   ```
+
+4. Open **http://localhost:5173/ultron** (dev) or **http://127.0.0.1:8000/ultron** (served build). Allow microphone access for localhost when the browser asks.
+5. Say **"Bennu"**, then your question — or click the core in the HUD.
+
+> The floating desktop orb and tray app are Windows-first; on Linux Bennu runs as the local server + browser HUD.
+
+### macOS run guide
+
+1. Install Python 3.11+, `uv`, Node.js 22+ and Git (with [Homebrew](https://brew.sh)):
+
+   ```bash
+   brew install python@3.12 node git
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+2. Clone and install Bennu:
+
+   ```bash
+   git clone https://github.com/DewTechAI/Bennu.git
+   cd Bennu
+   uv sync --extra desktop --extra voice --extra ultron-desktop --extra browser
+   cd frontend && npm install && npm run build && cd ..
+   ```
+
+3. Start the server + HUD:
+
+   ```bash
+   uv run ultron gui
+   ```
+
+4. Open **http://localhost:5173/ultron** (dev) or **http://127.0.0.1:8000/ultron** (served build). Allow microphone access for localhost when the browser asks.
+5. Say **"Bennu"**, then your question — or click the core in the HUD.
+
+> The floating desktop orb and tray app are Windows-first; on macOS Bennu runs as the local server + browser HUD.
 
 > Only one listener runs at a time. While the HUD mic is on, the orb pauses itself so you are not answered twice.
 
@@ -127,17 +214,12 @@ Open **http://localhost:5173/ultron** (dev) or **http://127.0.0.1:8000/ultron** 
 
 ## Models & downloads
 
-1. **Install Ollama** from [ollama.com/download](https://ollama.com/download) and start it.
-2. Pull a small default model:
-
-   ```bash
-   ollama pull qwen3.5:2b
-   ```
-
-3. Open **Settings → Models** (or the module section) to browse Hugging Face models, choose a quantization (the **Download size** updates live), or use the automatic **Top / Largest modules** scan.
-4. Or add your own API provider under **Settings → Custom providers** with a name, base URL, model and local API key.
-
-Free cloud tiers: **NVIDIA Nemotron** keys from [build.nvidia.com](https://build.nvidia.com) and **OpenRouter** `:free` models from [openrouter.ai](https://openrouter.ai). Keys can be saved locally in Settings or in `~/.openjarvis/cloud-keys.env`.
+1. Open the **model picker** (click the model badge in the sidebar, or press `Ctrl+K` / `⌘K`).
+2. Go to the **Hugging Face** tab — Bennu auto-scans **Top modules** and **Largest modules**, with **Download size**, quantization, downloads, likes and a fit label for your system. Pick a quantization to see the size update live.
+3. Open the **Download** tab for the catalogue and **Assistant presets** (Gemini, Gemini Neon, ChatGPT-Astra-6.3, ChatGPT-Astra-6, Claude Code, Codex) with matching modules and recommended picks for your hardware.
+4. Click **Add** / **Download** — progress shows on the button and in the sidebar corner until the model is **Installed**.
+5. For cloud models, add keys in **Settings → API Keys**, or add your own provider in **Settings → Custom API Providers** (name, base URL, model IDs, local API key). Free tiers: **NVIDIA Nemotron** keys from [build.nvidia.com](https://build.nvidia.com) and **OpenRouter** `:free` models from [openrouter.ai](https://openrouter.ai).
+6. API keys are stored locally (in Settings or `~/.openjarvis/cloud-keys.env`) and never sent to Bennu servers.
 
 ---
 
