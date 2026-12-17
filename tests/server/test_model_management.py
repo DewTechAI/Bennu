@@ -61,11 +61,25 @@ class TestModelPull:
         assert resp.status_code == 400
         assert "model" in resp.json()["detail"].lower()
 
-    def test_pull_rejects_non_ollama_engine(self):
+    def test_pull_uses_bundled_ollama_for_non_ollama_engine(self, monkeypatch):
         engine = _make_engine(engine_id="vllm")
         client = TestClient(_app(engine, engine_name="vllm"))
-        resp = client.post("/v1/models/pull", json={"model": "foo"})
-        assert resp.status_code == 501
+        monkeypatch.delenv("OLLAMA_HOST", raising=False)
+
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.raise_for_status = MagicMock()
+
+        with patch("httpx.AsyncClient") as MockClient:
+            instance = MockClient.return_value.__aenter__.return_value
+            instance.post = AsyncMock(return_value=mock_resp)
+            resp = client.post("/v1/models/pull", json={"model": "foo"})
+
+        assert resp.status_code == 200
+        instance.post.assert_awaited_once_with(
+            "/api/pull",
+            json={"name": "foo", "stream": False},
+        )
 
     def test_pull_success(self):
         engine = _make_ollama_engine()
@@ -111,11 +125,26 @@ class TestModelPull:
 
 
 class TestModelDelete:
-    def test_delete_rejects_non_ollama(self):
+    def test_delete_uses_bundled_ollama_for_non_ollama(self, monkeypatch):
         engine = _make_engine(engine_id="vllm")
         client = TestClient(_app(engine, engine_name="vllm"))
-        resp = client.delete("/v1/models/test-model")
-        assert resp.status_code == 501
+        monkeypatch.delenv("OLLAMA_HOST", raising=False)
+
+        mock_resp = MagicMock()
+        mock_resp.status_code = 200
+        mock_resp.raise_for_status = MagicMock()
+
+        with patch("httpx.AsyncClient") as MockClient:
+            instance = MockClient.return_value.__aenter__.return_value
+            instance.request = AsyncMock(return_value=mock_resp)
+            resp = client.delete("/v1/models/test-model")
+
+        assert resp.status_code == 200
+        instance.request.assert_awaited_once_with(
+            "DELETE",
+            "/api/delete",
+            json={"name": "test-model"},
+        )
 
     def test_delete_success(self):
         engine = _make_ollama_engine()

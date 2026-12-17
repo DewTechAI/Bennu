@@ -11,7 +11,6 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
-from PIL import Image
 
 from ultron.server import computer_use as cu
 from ultron.server.freefall_core import (
@@ -22,6 +21,8 @@ from ultron.server.freefall_core import (
     parse_all,
     parse_line,
 )
+
+Image = pytest.importorskip("PIL.Image")
 
 REAL_VISION = cu._vision
 

@@ -23,6 +23,6 @@ def test_base_agent_uses_builder(tmp_path: Path):
         system_prompt_config=SystemPromptConfig(),
     )
     prompt = builder.build()
-    assert "Ultron" in prompt
+    assert "Bennu" in prompt
     assert "Python" in prompt
     assert "helpful assistant" in prompt
