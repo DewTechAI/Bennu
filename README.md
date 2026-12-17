@@ -33,7 +33,7 @@ It listens only on **127.0.0.1** (loopback) by default, redacts secrets before s
 |---|---|
 | ![Bennu chat HUD](assets/screenshots/hud-home.png) | ![Bennu Voice Mode](assets/screenshots/voice-mode.png) |
 
-| Hugging Face modules | Assistant presets (Codex) |
+| Hugging Face modules | Assistant presets (Claude Code) |
 |---|---|
 | ![Hugging Face modules with download sizes](assets/screenshots/models-huggingface.png) | ![Assistant presets with matching modules](assets/screenshots/models-presets.png) |
 
@@ -67,7 +67,7 @@ It listens only on **127.0.0.1** (loopback) by default, redacts secrets before s
 - **Hugging Face search** with quantization, size, downloads, likes and fit labels.
 - **Automatic HF scan** showing **Top modules** and **Largest modules**.
 - **Download size** shown for every module — search rows update the size when you change quantization, and scan/preset rows show the exact file size.
-- **Download presets** recommended from your hardware, including coding presets (e.g. Codex).
+- **Download presets** recommended from your hardware, including coding presets.
 - **Custom Hugging Face model URLs** with live pull progress (button + sidebar corner progress → Installed).
 - **Local models** list with current model marker.
 - **Custom API providers** — bring your own OpenAI-compatible provider, base URL and key.
@@ -216,7 +216,7 @@ Drop `--extra ultron-desktop` if you only need the server + browser HUD.
 
 1. Open the **model picker** (click the model badge in the sidebar, or press `Ctrl+K` / `⌘K`).
 2. Go to the **Hugging Face** tab — Bennu auto-scans **Top modules** and **Largest modules**, with **Download size**, quantization, downloads, likes and a fit label for your system. Pick a quantization to see the size update live.
-3. Open the **Download** tab for the catalogue and **Assistant presets** (Gemini, Gemini Neon, ChatGPT-Astra-6.3, ChatGPT-Astra-6, Claude Code, Codex) with matching modules and recommended picks for your hardware.
+3. Open the **Download** tab for the catalogue and **Assistant presets** (Gemini, Gemini Neon, ChatGPT-Astra-6.3, ChatGPT-Astra-6, Claude Code) with matching modules and recommended picks for your hardware.
 4. Click **Add** / **Download** — progress shows on the button and in the sidebar corner until the model is **Installed**.
 5. For cloud models, add keys in **Settings → API Keys**, or add your own provider in **Settings → Custom API Providers** (name, base URL, model IDs, local API key). Free tiers: **NVIDIA Nemotron** keys from [build.nvidia.com](https://build.nvidia.com) and **OpenRouter** `:free` models from [openrouter.ai](https://openrouter.ai).
 6. API keys are stored locally (in Settings or `~/.openjarvis/cloud-keys.env`) and never sent to Bennu servers.

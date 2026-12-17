@@ -1,11 +1,11 @@
 """Assistant presets, Hugging Face module discovery and local system check.
 
 The download tab can select an assistant preset (Gemini, Gemini Neon,
-ChatGPT-Astra-6.3, ChatGPT-Astra-6, Claude Code or Codex). Each preset searches
+ChatGPT-Astra-6.3, ChatGPT-Astra-6 or Claude Code). Each preset searches
 Hugging Face for matching GGUF modules, inspects the local machine (CPU cores,
 RAM and GPU), and marks which modules fit. Matching repositories are community
-uploads found on Hugging Face; they are not official Google, OpenAI, Anthropic
-or Codex releases, and no exact ChatGPT-Astra-6.3 upload exists there.
+uploads found on Hugging Face; they are not official Google, OpenAI or
+Anthropic releases, and no exact ChatGPT-Astra-6.3 upload exists there.
 
 Scanning (`scan_hf`) reads the most downloaded GGUF repositories on Hugging
 Face and reports the top and largest single-file modules so the download tab
@@ -92,16 +92,6 @@ PRESETS: list[dict[str, Any]] = [
         "note": (
             "Community Claude-distilled and coding GGUF uploads found on Hugging Face. "
             "Official Anthropic Claude weights are not published on Hugging Face."
-        ),
-    },
-    {
-        "id": "codex",
-        "label": "Codex",
-        "queries": ["Codex GGUF", "GPT-5 Codex Distill GGUF", "codex coding gguf"],
-        "note": (
-            "Community coding GGUF distills named Codex on Hugging Face, used for "
-            "offline coding tasks. Official OpenAI Codex weights are not published on "
-            "Hugging Face."
         ),
     },
 ]
@@ -295,66 +285,6 @@ _CURATED: dict[str, list[dict[str, Any]]] = {
             "desc": "Qwen3.5 9B Claude Code — community coding GGUF",
         },
     ],
-    "codex": [
-        {
-            "repo": "TeichAI/Qwen3-8B-GPT-5-Codex-Distill-GGUF",
-            "files": [
-                ("Qwen3-8B-GPT-5-Codex-Distill.q3_k_s.gguf", 3.77),
-                ("Qwen3-8B-GPT-5-Codex-Distill.q3_k_m.gguf", 4.124),
-                ("Qwen3-8B-GPT-5-Codex-Distill.q4_k_m.gguf", 5.028),
-                ("qwen3-8b.Q8_0.gguf", 8.71),
-                ("Qwen3-8B-GPT-5-Codex-Distill.bf16.gguf", 16.388),
-                ("qwen3-8b.F16.gguf", 16.388),
-            ],
-            "downloads": 2198,
-            "likes": 2,
-            "desc": "Qwen3 8B GPT-5 Codex distill — community coding GGUF",
-        },
-        {
-            "repo": "TeichAI/Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill-GGUF",
-            "files": [
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.iq2_xs.gguf", 1.354),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.iq2_m.gguf", 1.513),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.iq3_xs.gguf", 1.814),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.q3_k_s.gguf", 1.887),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.iq3_m.gguf", 1.963),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.q3_k_m.gguf", 2.076),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.iq4_xs.gguf", 2.271),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.iq4_nl.gguf", 2.381),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.q4_k_m.gguf", 2.497),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.q8_0.gguf", 4.28),
-                ("qwen3-4b-thinking-2507.Q8_0.gguf", 4.28),
-                ("Qwen3-4B-Thinking-2507-GPT-5.1-Codex-Max-Distill.bf16.gguf", 8.051),
-            ],
-            "downloads": 1625,
-            "likes": 15,
-            "desc": "Qwen3 4B Thinking GPT-5.1 Codex-Max distill — community coding GGUF",
-        },
-        {
-            "repo": "ITLL/Opus4.7-GODs.Ghost.Codex-4B.GGuF",
-            "files": [
-                ("Opus4.7-Distill-GODsGhost-Codex-4B-Q4_K_M.gguf", 2.708),
-                ("Opus4.7-Distill-GODsGhost-Codex-4B-Q5_K_M.gguf", 3.109),
-                ("Opus4.7-GODs.Ghost.Codex.Distill.4B-Q8_0.gguf", 4.482),
-            ],
-            "downloads": 1313,
-            "likes": 2,
-            "desc": "Opus 4.7 GODs.Ghost Codex 4B — community coding GGUF",
-        },
-        {
-            "repo": "armand0e/Gemma-3-4B-GPT-5-Codex-Distill-GGUF",
-            "files": [
-                ("Gemma-3-gpt-5-codex-distill-mmproj-bf16.gguf", 0.851),
-                ("Gemma-3-gpt-5-codex-distill.Q4_K.gguf", 2.49),
-                ("Gemma-3-gpt-5-codex-distill.Q8_0.gguf", 4.13),
-                ("Gemma-3-gpt-5-codex-distill.BF16.gguf", 7.768),
-                ("Gemma-3-gpt-5-codex-distill.F16.gguf", 7.768),
-            ],
-            "downloads": 1165,
-            "likes": 1,
-            "desc": "Gemma 3 4B GPT-5 Codex distill — community coding GGUF",
-        },
-    ],
 }
 
 # No exact ChatGPT-Astra-6.3 GGUF upload exists on Hugging Face; the fallback
@@ -478,18 +408,6 @@ _SCAN_CURATED: list[dict[str, Any]] = [
         "downloads": 142989,
         "likes": 153,
         "desc": "DeepSeek R1 Distill Qwen 7B — reasoning GGUF",
-    },
-    {
-        "repo": "TeichAI/Qwen3-8B-GPT-5-Codex-Distill-GGUF",
-        "files": [
-            ("Qwen3-8B-GPT-5-Codex-Distill.q3_k_s.gguf", 3.77),
-            ("Qwen3-8B-GPT-5-Codex-Distill.q4_k_m.gguf", 5.028),
-            ("qwen3-8b.Q8_0.gguf", 8.71),
-            ("Qwen3-8B-GPT-5-Codex-Distill.bf16.gguf", 16.388),
-        ],
-        "downloads": 2198,
-        "likes": 2,
-        "desc": "Qwen3 8B GPT-5 Codex distill — community coding GGUF",
     },
 ]
 

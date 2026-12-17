@@ -31,7 +31,7 @@ const SIMPLE_CHAT =
 const VISION_MODEL =
   /vision|llava|bakllava|moondream|minicpm-v|llama3\.2-vision|gemma3|qwen[^:]*vl|internvl|pixtral|glm-4v|smolvlm/i;
 const CODING_MODEL =
-  /coder|codellama|codeqwen|starcoder|codegemma|deepseek-coder|devstral|codex/i;
+  /coder|codellama|codeqwen|starcoder|codegemma|deepseek-coder|devstral/i;
 const REASONING_MODEL =
   /deepseek-r1|(?:^|[:\-_/])r1(?:[:\-_/]|$)|qwq|reason|thinking|magistral|phi-?4|marco-o1|(?:^|[:\-_/])o[134]-|deepseek-reasoner/i;
 

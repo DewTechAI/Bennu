@@ -653,9 +653,8 @@ def _coder_model() -> str:
     for c in candidates:
         if c in installed:
             return c
-    # Codex/coder models downloaded from Hugging Face (e.g. the Codex
-    # assistant preset) also drive offline coding tasks.
-    for hint in ("codex", "coder"):
+    # Coder models downloaded from Hugging Face also drive offline coding tasks.
+    for hint in ("coder",):
         for name in installed:
             if hint in name.lower():
                 return name

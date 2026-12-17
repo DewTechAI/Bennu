@@ -89,7 +89,6 @@ _KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "coding": (
         "coder",
-        "codex",
         "code-",
         "code_",
         "codellama",

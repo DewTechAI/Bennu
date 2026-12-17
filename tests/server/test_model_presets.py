@@ -162,7 +162,6 @@ def test_new_big_name_presets_fall_back_to_honest_curated_matches(monkeypatch):
             ["not on Hugging Face", "no exact", "community"],
         ),
         "claude-code": ("Claude Code", ["not published", "Official Anthropic"]),
-        "codex": ("Codex", ["not published", "Official OpenAI"]),
     }
     for preset_id, (label, note_parts) in expectations.items():
         result = model_presets.recommendations(preset_id)

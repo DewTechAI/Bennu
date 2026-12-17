@@ -29,7 +29,6 @@ def _fake_engine():
         ("bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF", "reasoning", "reasoning", []),
         ("bartowski/Llama-3.2-11B-Vision-Instruct-GGUF", "images", "vision", []),
         ("nomic-ai/nomic-embed-text-v1.5-GGUF", "embeddings", "embedding", []),
-        ("TeichAI/Qwen3-8B-GPT-5-Codex-Distill-GGUF", "codex distill", "coding", []),
         ("bartowski/Llama-3.2-1B-Instruct-GGUF", "tiny chat", "chat", ["small"]),
         ("bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF", "small coding", "coding", ["small"]),
     ],
