@@ -946,7 +946,10 @@ class UltronApp:
             if rgb == self.COLORS["paused"] or rgb == self.COLORS["starting"]:
                 img = Image.merge(
                     "RGBA",
-                    (*ImageOps.grayscale(img).convert("RGB").split(), img.getchannel("A")),
+                    (
+                        *ImageOps.grayscale(img).convert("RGB").split(),
+                        img.getchannel("A"),
+                    ),
                 )
             return img
         except Exception:

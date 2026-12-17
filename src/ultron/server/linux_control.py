@@ -510,13 +510,19 @@ def _media(action: str, args: dict[str, Any]) -> str:
             level = max(0, min(int(args.get("level") or 0), 100))
             _sh(["pactl", "set-sink-mute", "@DEFAULT_SINK@", "0"])
             r = _sh(["pactl", "set-sink-volume", "@DEFAULT_SINK@", f"{level}%"])
-            return f"Volume set to {level}%." if r.returncode == 0 else "Couldn't change the volume."
+            return (
+                f"Volume set to {level}%."
+                if r.returncode == 0
+                else "Couldn't change the volume."
+            )
         if action == "volume_up":
             r = _sh(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "+5%"])
             return "Volume up." if r.returncode == 0 else "Couldn't change the volume."
         if action == "volume_down":
             r = _sh(["pactl", "set-sink-volume", "@DEFAULT_SINK@", "-5%"])
-            return "Volume down." if r.returncode == 0 else "Couldn't change the volume."
+            return (
+                "Volume down." if r.returncode == 0 else "Couldn't change the volume."
+            )
         if action == "mute":
             r = _sh(["pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle"])
             if r.returncode != 0:
@@ -872,11 +878,7 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
         target = str(args.get("name", "")).strip().lower()
         enable = bool(args.get("enabled"))
         hit = next(
-            (
-                e
-                for e in _autostart_entries()
-                if target and target in e["name"].lower()
-            ),
+            (e for e in _autostart_entries() if target and target in e["name"].lower()),
             None,
         )
         if hit is None:
@@ -889,9 +891,7 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
         }
 
     if name == "media_control":
-        action = (
-            str(args.get("action", "")).lower().replace(" ", "_").replace("-", "_")
-        )
+        action = str(args.get("action", "")).lower().replace(" ", "_").replace("-", "_")
         return _media(action, args)
 
     if name == "set_brightness":
@@ -914,7 +914,9 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
                 None,
             )
             if dest is None:
-                return f"I can only move files into {', '.join(assistant_tools._FOLDERS)}."
+                return (
+                    f"I can only move files into {', '.join(assistant_tools._FOLDERS)}."
+                )
             return {
                 "confirm": f"I'm about to move {p.name} to {dest}. Say yes to move it, or cancel.",
                 "action": "move_file",
@@ -1047,7 +1049,9 @@ def execute(action: str, args: dict[str, Any]) -> str:
 if __name__ == "__main__":  # read-only self-check (no side effects)
     import json
 
-    print("apps known:", known_app("calculator"), known_app("files"), known_app("chrome"))
+    print(
+        "apps known:", known_app("calculator"), known_app("files"), known_app("chrome")
+    )
     print(json.dumps(run("system_status", {}, ""), indent=1)[:500])
     print("startup:", _autostart_entries()[:3])
     print(

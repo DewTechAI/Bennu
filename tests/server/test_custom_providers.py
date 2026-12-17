@@ -128,7 +128,9 @@ def test_stream_cloud_custom_uses_configured_base_url_and_key(config_dir, monkey
         monkeypatch.delenv("CUSTOM_REMOTE_API_API_KEY", raising=False)
         captured: dict[str, object] = {}
 
-        async def fake_stream_openai(model, messages, temperature, max_tokens, **kwargs):
+        async def fake_stream_openai(
+            model, messages, temperature, max_tokens, **kwargs
+        ):
             captured.update(
                 model=model,
                 temperature=temperature,
@@ -237,7 +239,9 @@ def test_custom_provider_endpoints_never_return_or_persist_key_in_provider_file(
     config_dir, monkeypatch
 ):
     monkeypatch.delenv("CUSTOM_LOCAL_API_API_KEY", raising=False)
-    client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
+    client = TestClient(
+        create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+    )
     resp = client.post(
         "/v1/cloud/providers",
         json={
@@ -294,9 +298,9 @@ def test_custom_provider_endpoints_never_return_or_persist_key_in_provider_file(
     deleted = client.delete("/v1/cloud/providers/local-api")
     assert deleted.status_code == 200
     assert deleted.json()["providers"] == []
-    assert "CUSTOM_LOCAL_API_API_KEY" not in (
-        config_dir / "cloud-keys.env"
-    ).read_text(encoding="utf-8")
+    assert "CUSTOM_LOCAL_API_API_KEY" not in (config_dir / "cloud-keys.env").read_text(
+        encoding="utf-8"
+    )
     assert "CUSTOM_LOCAL_API_API_KEY" not in os.environ
 
     missing = client.delete("/v1/cloud/providers/local-api")

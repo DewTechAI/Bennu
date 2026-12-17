@@ -15,8 +15,8 @@ import json
 import logging
 import os
 import re
-import smtplib
 import shutil
+import smtplib
 import subprocess
 import sys
 import tempfile
@@ -199,9 +199,7 @@ def check_email(limit: int = 5) -> dict[str, Any]:
 
 def send_email(to: str, subject: str, body: str) -> None:
     if assistant_prefs.online_messaging_mode() == "block":
-        raise RuntimeError(
-            "Online messaging is blocked in Settings → Permissions"
-        )
+        raise RuntimeError("Online messaging is blocked in Settings → Permissions")
     addr, pw = _creds()
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = addr, to, subject
@@ -671,7 +669,9 @@ def _coder_model() -> str:
 _LOG_DIR = Path(tempfile.gettempdir())
 _PULL_LOG = os.environ.get("ULTRON_PULL_LOG", str(_LOG_DIR / "ultron-model-queue.log"))
 _PULL_MODEL = os.environ.get("ULTRON_PULL_MODEL", "qwen2.5:1.5b")
-_PULL_CURRENT = os.environ.get("ULTRON_PULL_CURRENT", str(_LOG_DIR / "ultron-pull-current"))
+_PULL_CURRENT = os.environ.get(
+    "ULTRON_PULL_CURRENT", str(_LOG_DIR / "ultron-pull-current")
+)
 _PULL_LINE = re.compile(
     r"pulling [0-9a-f]{6,}:\s*(\d{1,3})%[^\r\n]*?"
     r"(\d+(?:\.\d+)?)\s*([KMGTP]?B)\s*/\s*(\d+(?:\.\d+)?)\s*([KMGTP]?B)"
@@ -776,7 +776,9 @@ def _pull_status_from_logs() -> dict[str, Any]:
     raw = ""
     for candidate in scoped:
         segs = [x.strip() for x in re.split(r"[\r\n]+", candidate) if x.strip()]
-        found = next((m for m in (_PULL_LINE.search(x) for x in reversed(segs)) if m), None)
+        found = next(
+            (m for m in (_PULL_LINE.search(x) for x in reversed(segs)) if m), None
+        )
         if found:
             progress, segments, raw = found, segs, candidate
             break
@@ -928,7 +930,11 @@ def _auto_pull_loop() -> None:
                     time.sleep(5)
                     continue
                 installed = _models_now()
-                missing = [m for m in _auto_pull_targets() if not _model_installed(m, installed)]
+                missing = [
+                    m
+                    for m in _auto_pull_targets()
+                    if not _model_installed(m, installed)
+                ]
                 if not missing:
                     time.sleep(60)
                     continue
@@ -961,7 +967,9 @@ def start_auto_pull() -> None:
         if _AUTO_PULL_STARTED:
             return
         _AUTO_PULL_STARTED = True
-    threading.Thread(target=_auto_pull_loop, name="ultron-auto-pull", daemon=True).start()
+    threading.Thread(
+        target=_auto_pull_loop, name="ultron-auto-pull", daemon=True
+    ).start()
 
 
 def pull_status() -> dict[str, Any]:

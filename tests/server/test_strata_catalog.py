@@ -30,7 +30,12 @@ def _fake_engine():
         ("bartowski/Llama-3.2-11B-Vision-Instruct-GGUF", "images", "vision", []),
         ("nomic-ai/nomic-embed-text-v1.5-GGUF", "embeddings", "embedding", []),
         ("bartowski/Llama-3.2-1B-Instruct-GGUF", "tiny chat", "chat", ["small"]),
-        ("bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF", "small coding", "coding", ["small"]),
+        (
+            "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+            "small coding",
+            "coding",
+            ["small"],
+        ),
     ],
 )
 def test_classify_hf_categories(repo, desc, primary, extra):
@@ -42,7 +47,9 @@ def test_classify_hf_categories(repo, desc, primary, extra):
 
 def test_hf_categories_no_longer_include_uncensored():
     assert all(c["id"] != "uncensored" for c in strata_catalog.HF_CATEGORIES)
-    primary, cats = strata_catalog.classify_hf("bartowski/dolphin-2.9-llama3-8b-GGUF", "chat")
+    primary, cats = strata_catalog.classify_hf(
+        "bartowski/dolphin-2.9-llama3-8b-GGUF", "chat"
+    )
     assert primary == "chat"
     assert "uncensored" not in cats
 
@@ -72,7 +79,9 @@ def test_search_hf_curated_has_categories_and_filters(monkeypatch):
     monkeypatch.setattr(
         model_pulls.httpx,
         "get",
-        lambda *a, **k: (_ for _ in ()).throw(model_pulls.httpx.ConnectError("offline")),
+        lambda *a, **k: (_ for _ in ()).throw(
+            model_pulls.httpx.ConnectError("offline")
+        ),
     )
     result = model_pulls.search_hf("")
     assert result["source"] == "curated"
@@ -94,10 +103,15 @@ def test_search_hf_curated_has_categories_and_filters(monkeypatch):
 
 
 def test_strata_catalog_endpoint():
-    client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
+    client = TestClient(
+        create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+    )
     resp = client.get("/v1/models/strata/catalog?category=coding")
     assert resp.status_code == 200
     body = resp.json()
     assert body["source"]["license"] == "MIT"
     assert body["families"]
-    assert client.get("/v1/models/strata/catalog?q=inkling").json()["families"][0]["id"] == "inkling-2-mini"
+    assert (
+        client.get("/v1/models/strata/catalog?q=inkling").json()["families"][0]["id"]
+        == "inkling-2-mini"
+    )

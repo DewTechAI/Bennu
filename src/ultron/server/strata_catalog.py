@@ -45,18 +45,39 @@ STRATA_COPYRIGHT = "Copyright (c) 2026 Niko1221 and the Strata contributors"
 
 # Provider preference documented by Strata (an explicit project preference,
 # not a measured quality ranking).
-STRATA_PROVIDER_ORDER = ["ISTA-DASLab", "Unsloth", "Gyro / agentionai", "Other providers"]
+STRATA_PROVIDER_ORDER = [
+    "ISTA-DASLab",
+    "Unsloth",
+    "Gyro / agentionai",
+    "Other providers",
+]
 
 # Shared download categories used by the Hugging Face search and Strata catalog.
 HF_CATEGORIES: list[dict[str, str]] = [
     {"id": "all", "label": "All", "desc": "Every matched model"},
     {"id": "coding", "label": "Coding", "desc": "Code generation, edits and debugging"},
-    {"id": "reasoning", "label": "Reasoning", "desc": "Step-by-step reasoning and math"},
-    {"id": "vision", "label": "Vision", "desc": "Image understanding and multimodal chat"},
+    {
+        "id": "reasoning",
+        "label": "Reasoning",
+        "desc": "Step-by-step reasoning and math",
+    },
+    {
+        "id": "vision",
+        "label": "Vision",
+        "desc": "Image understanding and multimodal chat",
+    },
     {"id": "chat", "label": "Chat", "desc": "General conversation and writing"},
     {"id": "embedding", "label": "Embedding", "desc": "Search, RAG and memory vectors"},
-    {"id": "small", "label": "Small (CPU)", "desc": "Up to ~3B parameters for CPU-only laptops"},
-    {"id": "strata", "label": "Strata picks", "desc": "Strata model families (GPU engine required)"},
+    {
+        "id": "small",
+        "label": "Small (CPU)",
+        "desc": "Up to ~3B parameters for CPU-only laptops",
+    },
+    {
+        "id": "strata",
+        "label": "Strata picks",
+        "desc": "Strata model families (GPU engine required)",
+    },
 ]
 
 _CATEGORY_LABELS = {c["id"]: c["label"] for c in HF_CATEGORIES}
@@ -145,7 +166,10 @@ def classify_hf(
         cats.append("embedding")
     if _has_word(text, _KEYWORDS["vision"]) and "vision" not in cats:
         cats.append("vision")
-    if (_has_word(text, _KEYWORDS["coding"]) or re.search(r"(?<![a-z0-9])code(?![a-z0-9])", text)) and "coding" not in cats:
+    if (
+        _has_word(text, _KEYWORDS["coding"])
+        or re.search(r"(?<![a-z0-9])code(?![a-z0-9])", text)
+    ) and "coding" not in cats:
         cats.append("coding")
     if _has_word(text, _KEYWORDS["reasoning"]) and "reasoning" not in cats:
         cats.append("reasoning")
@@ -168,7 +192,8 @@ def category_facets(models: list[dict[str, Any]]) -> list[dict[str, Any]]:
             count = len(STRATA_FAMILIES)
         else:
             count = sum(
-                1 for m in models
+                1
+                for m in models
                 if cid in (m.get("categories") or [m.get("category", "")])
                 or m.get("category") == cid
             )
@@ -197,14 +222,35 @@ STRATA_FAMILIES: list[dict[str, Any]] = [
         "hardware": "NVIDIA RTX 20/30/40/50, AMD RX 6000/7000/9000 & Strix Halo, Intel Arc (Linux), Apple silicon M1+",
         "engine": "Strata engine (GPU required)",
         "packs": [
-            {"provider": "Strata", "quant": "Compact", "size": "11.49 GB", "note": "12 GiB graphics card"},
-            {"provider": "Strata", "quant": "Balanced", "size": "22.64 GB", "note": "24 GiB graphics card"},
-            {"provider": "Strata", "quant": "Ultra", "size": "28.08 GB", "note": "32 GiB graphics card"},
+            {
+                "provider": "Strata",
+                "quant": "Compact",
+                "size": "11.49 GB",
+                "note": "12 GiB graphics card",
+            },
+            {
+                "provider": "Strata",
+                "quant": "Balanced",
+                "size": "22.64 GB",
+                "note": "24 GiB graphics card",
+            },
+            {
+                "provider": "Strata",
+                "quant": "Ultra",
+                "size": "28.08 GB",
+                "note": "32 GiB graphics card",
+            },
             {"provider": "Unsloth", "quant": "UD-Q4_K_XL / UD-IQ4_XS / UD-IQ3_XXS"},
         ],
         "links": [
-            {"label": "Strata packs on Hugging Face", "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"},
-            {"label": "Qwen4 guide", "url": "https://github.com/Niko1221/Strata/blob/main/docs/QWEN4_35B.md"},
+            {
+                "label": "Strata packs on Hugging Face",
+                "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+            },
+            {
+                "label": "Qwen4 guide",
+                "url": "https://github.com/Niko1221/Strata/blob/main/docs/QWEN4_35B.md",
+            },
         ],
     },
     {
@@ -219,14 +265,34 @@ STRATA_FAMILIES: list[dict[str, Any]] = [
         "hardware": "NVIDIA (Windows/Linux, DGX Spark), AMD (Windows/Linux, Ryzen AI Max), Intel Arc (Linux), Apple silicon M1+",
         "engine": "Strata engine (GPU required)",
         "packs": [
-            {"provider": "ISTA-DASLab", "quant": "Q2_0 / IQ2_XS / IQ3_XXS / IQ3_S", "note": "Recommended first; Coder IQ1_M for coding"},
-            {"provider": "Unsloth", "quant": "UD-IQ4_XS / UD-Q4_K_XL / UD-Q5_K_XL / UD-Q6_K_XL / Q8_0"},
-            {"provider": "Gyro / agentionai", "quant": "Gyro-S / Gyro-M", "note": "Memory-saving fallback; slower"},
-            {"provider": "Other", "quant": "Swift 1.5, NVFP4 (NVIDIA only), OrcaRouter (manual)"},
+            {
+                "provider": "ISTA-DASLab",
+                "quant": "Q2_0 / IQ2_XS / IQ3_XXS / IQ3_S",
+                "note": "Recommended first; Coder IQ1_M for coding",
+            },
+            {
+                "provider": "Unsloth",
+                "quant": "UD-IQ4_XS / UD-Q4_K_XL / UD-Q5_K_XL / UD-Q6_K_XL / Q8_0",
+            },
+            {
+                "provider": "Gyro / agentionai",
+                "quant": "Gyro-S / Gyro-M",
+                "note": "Memory-saving fallback; slower",
+            },
+            {
+                "provider": "Other",
+                "quant": "Swift 1.5, NVFP4 (NVIDIA only), OrcaRouter (manual)",
+            },
         ],
         "links": [
-            {"label": "Model guide", "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md"},
-            {"label": "Quantization guide", "url": "https://github.com/Niko1221/Strata/blob/main/docs/QUANTS.md"},
+            {
+                "label": "Model guide",
+                "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md",
+            },
+            {
+                "label": "Quantization guide",
+                "url": "https://github.com/Niko1221/Strata/blob/main/docs/QUANTS.md",
+            },
         ],
     },
     {
@@ -241,12 +307,30 @@ STRATA_FAMILIES: list[dict[str, Any]] = [
         "hardware": "NVIDIA and AMD with 8/12/16 GiB graphics cards and 64-128 GiB RAM",
         "engine": "Strata engine (GPU required)",
         "packs": [
-            {"provider": "Strata", "quant": "SQ-64", "size": "64 GiB RAM", "note": "8, 12 or 16 GiB GPU"},
-            {"provider": "Strata", "quant": "SQ-96", "size": "96 GiB RAM", "note": "8 or 12 GiB GPU"},
-            {"provider": "Strata", "quant": "SQ-128", "size": "128 GiB RAM", "note": "8 or 12 GiB GPU"},
+            {
+                "provider": "Strata",
+                "quant": "SQ-64",
+                "size": "64 GiB RAM",
+                "note": "8, 12 or 16 GiB GPU",
+            },
+            {
+                "provider": "Strata",
+                "quant": "SQ-96",
+                "size": "96 GiB RAM",
+                "note": "8 or 12 GiB GPU",
+            },
+            {
+                "provider": "Strata",
+                "quant": "SQ-128",
+                "size": "128 GiB RAM",
+                "note": "8 or 12 GiB GPU",
+            },
         ],
         "links": [
-            {"label": "Strata packs on Hugging Face", "url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata"},
+            {
+                "label": "Strata packs on Hugging Face",
+                "url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
+            },
         ],
     },
     {
@@ -261,7 +345,10 @@ STRATA_FAMILIES: list[dict[str, Any]] = [
             {"provider": "Unsloth", "quant": "UD-Q4_K_XL / UD-Q6_K_XL / Q8_0"},
         ],
         "links": [
-            {"label": "Qwen3.6 guide", "url": "https://github.com/Niko1221/Strata/blob/main/docs/QWEN36.md"},
+            {
+                "label": "Qwen3.6 guide",
+                "url": "https://github.com/Niko1221/Strata/blob/main/docs/QWEN36.md",
+            },
         ],
     },
     {
@@ -279,7 +366,10 @@ STRATA_FAMILIES: list[dict[str, Any]] = [
             {"provider": "Ornith AI", "quant": "Q4_K_M / Q5_K_M / Q6_K / Q8_0"},
         ],
         "links": [
-            {"label": "Ornith sizes and setup", "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md#ornith-15-35b-a3b"},
+            {
+                "label": "Ornith sizes and setup",
+                "url": "https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md#ornith-15-35b-a3b",
+            },
         ],
     },
     {
@@ -301,9 +391,18 @@ STRATA_FAMILIES: list[dict[str, Any]] = [
             {"provider": "Unsloth", "quant": "UD-Q4_K_XL", "size": "17.63 GB"},
         ],
         "links": [
-            {"label": "Strata packs on Hugging Face", "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata"},
-            {"label": "GSQ-RCO GGUF", "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"},
-            {"label": "Unsloth GGUF", "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"},
+            {
+                "label": "Strata packs on Hugging Face",
+                "url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
+            },
+            {
+                "label": "GSQ-RCO GGUF",
+                "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+            },
+            {
+                "label": "Unsloth GGUF",
+                "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+            },
         ],
     },
     {
@@ -319,7 +418,11 @@ STRATA_FAMILIES: list[dict[str, Any]] = [
         "hardware": "NVIDIA, AMD Radeon and Apple silicon (no Intel Arc engine yet)",
         "engine": "Strata engine (GPU required)",
         "packs": [
-            {"provider": "Strata", "quant": "SQ-96", "note": "Single .strata build; --tier / --thinking supported"},
+            {
+                "provider": "Strata",
+                "quant": "SQ-96",
+                "note": "Single .strata build; --tier / --thinking supported",
+            },
         ],
         "links": [
             {"label": "Strata repository", "url": STRATA_REPO},
@@ -337,7 +440,10 @@ def _match_text(family: dict[str, Any], q: str) -> bool:
             str(family.get("title", "")),
             str(family.get("summary", "")),
             str(family.get("hardware", "")),
-            " ".join(str(p.get("quant", "")) + " " + str(p.get("provider", "")) for p in family.get("packs", [])),
+            " ".join(
+                str(p.get("quant", "")) + " " + str(p.get("provider", ""))
+                for p in family.get("packs", [])
+            ),
         ]
     ).lower()
     return all(part in haystack for part in q.lower().split())
@@ -350,7 +456,8 @@ def catalog(query: str = "", category: str = "") -> dict[str, Any]:
     families = [f for f in STRATA_FAMILIES if _match_text(f, q)]
     if cat and cat not in ("all", "strata"):
         families = [
-            f for f in families
+            f
+            for f in families
             if cat in (f.get("categories") or [f.get("category", "")])
             or f.get("category") == cat
         ]
@@ -363,7 +470,8 @@ def catalog(query: str = "", category: str = "") -> dict[str, Any]:
             count = 0
         else:
             count = sum(
-                1 for f in STRATA_FAMILIES
+                1
+                for f in STRATA_FAMILIES
                 if entry["id"] in (f.get("categories") or [f.get("category", "")])
                 or f.get("category") == entry["id"]
             )

@@ -126,5 +126,9 @@ class StockQuoteTool(BaseTool):
             tool_name="stock_quote",
             content="; ".join(parts),
             success=True,
-            metadata={"ticker": sym, "price": price, "currency": meta.get("currency", "")},
+            metadata={
+                "ticker": sym,
+                "price": price,
+                "currency": meta.get("currency", ""),
+            },
         )

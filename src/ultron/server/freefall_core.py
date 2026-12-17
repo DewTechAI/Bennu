@@ -35,14 +35,14 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from urllib.parse import quote_plus
 from typing import Any
+from urllib.parse import quote_plus
 
 MAX_STEPS = 12
 MAX_OUTPUT = 12_000
 MAX_TYPE_CHARS = 2_000
 _PREFIX = re.compile(r"^\s*(?:[-*•>]\s+|\d+[.)]\s+)?")
-_SMART = str.maketrans({'“': '"', '”': '"', '‘': "'", '’': "'"})
+_SMART = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'"})
 _STRING = {"open": 200, "type": MAX_TYPE_CHARS, "say": 500, "done": 500, "note": 500}
 _COUNTS = {"move": 2, "click": 2, "double": 2, "drag": 4, "scroll": 4}
 
@@ -74,7 +74,9 @@ def _string(text: str) -> str:
     return value
 
 
-def parse_line(line: str, *, width: int = 8192, height: int = 8192) -> Command | Rejected | None:
+def parse_line(
+    line: str, *, width: int = 8192, height: int = 8192
+) -> Command | Rejected | None:
     raw = _PREFIX.sub("", line.strip()).strip()
     if not raw or raw.startswith("```"):
         return None
@@ -83,7 +85,12 @@ def parse_line(line: str, *, width: int = 8192, height: int = 8192) -> Command |
         return Rejected(raw[:80], "Command is too long")
     parts = raw.split(maxsplit=1)
     verb, rest = parts[0].lower(), parts[1].strip() if len(parts) > 1 else ""
-    verb = {"doubleclick": "double", "hotkey": "press", "finish": "done", "write": "type"}.get(verb, verb)
+    verb = {
+        "doubleclick": "double",
+        "hotkey": "press",
+        "finish": "done",
+        "write": "type",
+    }.get(verb, verb)
     try:
         if verb in _STRING:
             text = _string(rest)
@@ -99,8 +106,12 @@ def parse_line(line: str, *, width: int = 8192, height: int = 8192) -> Command |
             return Command(verb, {"text": text}, f"point {quote(text)}")
         if verb == "press":
             keys = rest.lower().split("+")
-            if not 1 <= len(keys) <= 4 or any(not re.fullmatch(r"[a-z0-9_-]{1,20}", k) for k in keys):
-                raise ValueError("Use a key or key+key chord; element IDs are unsupported")
+            if not 1 <= len(keys) <= 4 or any(
+                not re.fullmatch(r"[a-z0-9_-]{1,20}", k) for k in keys
+            ):
+                raise ValueError(
+                    "Use a key or key+key chord; element IDs are unsupported"
+                )
             return Command(verb, {"keys": keys}, "press " + "+".join(keys))
         if verb == "wait":
             ms = int(rest)
@@ -178,12 +189,15 @@ def instant(text: str) -> str | None:
     if re.search(r"\b(?:and then|then|and also|followed by)\b|[\r\n]", text, re.I):
         return None
     if re.match(r"^(?:open|launch)\s+", text, re.I):
-        target = re.sub(r"^(?:open|launch)\s+", "", text, flags=re.I).strip().rstrip(".")
+        target = (
+            re.sub(r"^(?:open|launch)\s+", "", text, flags=re.I).strip().rstrip(".")
+        )
         if " and " not in target.lower() and 0 < len(target) <= 200:
-            return "open " + quote(target.strip('"\''))
+            return "open " + quote(target.strip("\"'"))
     search = re.match(
         r"^(?:search(?:\s+(?:the\s+)?(?:web|google|internet|online))?|google)\s+(?:for\s+)?(.+)$",
-        text, re.I,
+        text,
+        re.I,
     )
     if search:
         query = search.group(1).strip().rstrip(".")
@@ -194,5 +208,5 @@ def instant(text: str) -> str | None:
     if re.match(r"^type\s+", text, re.I):
         target = re.sub(r"^type\s+", "", text, flags=re.I)
         if 0 < len(target) <= MAX_TYPE_CHARS:
-            return "type " + quote(target.strip('"\''))
+            return "type " + quote(target.strip("\"'"))
     return None

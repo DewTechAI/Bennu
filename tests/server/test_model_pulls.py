@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import threading
 import time
-from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -85,12 +84,17 @@ def test_search_hf_falls_back_to_curated_when_offline(monkeypatch):
     monkeypatch.setattr(
         model_pulls.httpx,
         "get",
-        lambda *a, **k: (_ for _ in ()).throw(model_pulls.httpx.ConnectError("offline")),
+        lambda *a, **k: (_ for _ in ()).throw(
+            model_pulls.httpx.ConnectError("offline")
+        ),
     )
     result = model_pulls.search_hf("qwen")
     assert result["source"] == "curated"
     assert result["models"]
-    assert all("qwen" in m["repo"].lower() or "qwen" in m["desc"].lower() for m in result["models"])
+    assert all(
+        "qwen" in m["repo"].lower() or "qwen" in m["desc"].lower()
+        for m in result["models"]
+    )
     assert any(m.get("size_gb") for m in result["models"])
     assert "warning" in result
 
@@ -140,12 +144,28 @@ def test_search_hf_includes_download_sizes(monkeypatch):
         if url.endswith("/tree/main"):
             return Resp(
                 [
-                    {"type": "file", "path": "model-Q4_K_M.gguf", "size": 4_200_000_000},
+                    {
+                        "type": "file",
+                        "path": "model-Q4_K_M.gguf",
+                        "size": 4_200_000_000,
+                    },
                     {"type": "file", "path": "model-Q8_0.gguf", "size": 8_100_000_000},
-                    {"type": "file", "path": "Q5_K_M/model-00001-of-00002.gguf", "size": 3_000_000_000},
-                    {"type": "file", "path": "Q5_K_M/model-00002-of-00002.gguf", "size": 3_200_000_000},
+                    {
+                        "type": "file",
+                        "path": "Q5_K_M/model-00001-of-00002.gguf",
+                        "size": 3_000_000_000,
+                    },
+                    {
+                        "type": "file",
+                        "path": "Q5_K_M/model-00002-of-00002.gguf",
+                        "size": 3_200_000_000,
+                    },
                     {"type": "file", "path": "mmproj-f16.gguf", "size": 1_000_000_000},
-                    {"type": "file", "path": "MTP/mtp-model-Q6_K.gguf", "size": 500_000_000},
+                    {
+                        "type": "file",
+                        "path": "MTP/mtp-model-Q6_K.gguf",
+                        "size": 500_000_000,
+                    },
                 ]
             )
         return Resp(
@@ -237,7 +257,9 @@ def test_pull_job_reports_progress_and_completes(monkeypatch):
             (
                 j
                 for j in model_pulls.list_jobs()
-                if j["id"] == job["id"] and j["state"] == "pulling" and j["percent"] == 25
+                if j["id"] == job["id"]
+                and j["state"] == "pulling"
+                and j["percent"] == 25
             ),
             None,
         )
@@ -297,7 +319,9 @@ def test_pull_job_records_error(monkeypatch):
 
 class TestPullEndpoints:
     def test_start_requires_model(self):
-        client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
+        client = TestClient(
+            create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+        )
         resp = client.post("/v1/models/pull/start", json={})
         assert resp.status_code == 400
 
@@ -307,12 +331,18 @@ class TestPullEndpoints:
         assert resp.status_code == 501
 
     def test_start_rejects_invalid_reference(self):
-        client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
-        resp = client.post("/v1/models/pull/start", json={"model": "bad model; rm -rf /"})
+        client = TestClient(
+            create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+        )
+        resp = client.post(
+            "/v1/models/pull/start", json={"model": "bad model; rm -rf /"}
+        )
         assert resp.status_code == 400
 
     def test_start_and_list_jobs(self, monkeypatch):
-        client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
+        client = TestClient(
+            create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+        )
         fake_job = {
             "id": "job1",
             "model": "hf.co/acme/Tiny-GGUF:Q4_K_M",
@@ -336,7 +366,9 @@ class TestPullEndpoints:
         assert resp.json()["jobs"][0]["id"] == "job1"
 
     def test_hf_search_endpoint(self, monkeypatch):
-        client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
+        client = TestClient(
+            create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+        )
         with patch.object(
             model_pulls,
             "search_hf",

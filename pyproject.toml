@@ -330,6 +330,9 @@ select = ["E", "F", "I", "W"]
 "src/ultron/channels/telegram.py" = ["E501"]
 "src/ultron/engine/openai_compat_engines.py" = ["E501"]
 "tests/analytics/test_{opt_in,preferences}.py" = ["E501"]
+"src/ultron/server/{computer_use,linux_control,offline_studio,routes,strata_catalog,model_presets,cloud_router}.py" = ["E501"]
+"src/ultron/tools/stock_quote.py" = ["E501"]
+"tests/server/test_{model_presets,model_pulls}.py" = ["E501"]
 
 [dependency-groups]
 dev = [

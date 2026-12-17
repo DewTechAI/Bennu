@@ -201,7 +201,10 @@ _CURATED: dict[str, list[dict[str, Any]]] = {
                 ("Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-IQ2_M.gguf", 9.395),
                 ("Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-Q2_K_S.gguf", 9.658),
                 ("Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-Q2_K.gguf", 10.122),
-                ("Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-IQ3_XXS.gguf", 10.734),
+                (
+                    "Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-IQ3_XXS.gguf",
+                    10.734,
+                ),
                 ("Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-IQ3_XS.gguf", 11.633),
                 ("Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-Q3_K_S.gguf", 12.074),
                 ("Qwen3.5-27B-Gemini-3.1-Pro-Reasoning-Distill.i1-IQ3_S.gguf", 12.085),
@@ -419,7 +422,12 @@ _SHARD_RE = re.compile(r"-\d{5}-of-\d{5}\.gguf$", re.I)
 _SCAN_SKIP_RE = re.compile(
     r"uncensored|abliterated|heretic|gsq[-_]?rco|(?:^|[/._-])mtp(?:$|[/._-])", re.I
 )
-_SCAN_ALLOWED_PIPELINES = {"", "text-generation", "image-text-to-text", "conversational"}
+_SCAN_ALLOWED_PIPELINES = {
+    "",
+    "text-generation",
+    "image-text-to-text",
+    "conversational",
+}
 _SCAN_AUX_RE = re.compile(
     r"mmproj|vision|projector|\bmtp\b|-mtp-|_mtp_|imatrix|lora|adapter|dspark", re.I
 )
@@ -508,7 +516,11 @@ def system_profile() -> dict[str, Any]:
             gpu = None
 
     accelerator = "nvidia" if gpu else "cpu"
-    ram_text = f"{_gb(total_gb)} GB RAM ({_gb(avail_gb)} GB free)" if total_gb else "RAM unknown"
+    ram_text = (
+        f"{_gb(total_gb)} GB RAM ({_gb(avail_gb)} GB free)"
+        if total_gb
+        else "RAM unknown"
+    )
     gpu_text = (
         f"{gpu['name']} · {gpu['vram_gb']} GB VRAM"
         if gpu
@@ -570,7 +582,9 @@ def _hf_search(query: str) -> list[dict[str, Any]]:
                 "repo": repo,
                 "downloads": int(item.get("downloads") or 0),
                 "likes": int(item.get("likes") or 0),
-                "tags": [str(t) for t in (item.get("tags") or []) if isinstance(t, str)][:8],
+                "tags": [
+                    str(t) for t in (item.get("tags") or []) if isinstance(t, str)
+                ][:8],
             }
         )
     return out
@@ -631,7 +645,9 @@ def _build_module(
         fit = fit_for(size, system)
         ranked.append((name, size, fit))
     fitting = [item for item in ranked if item[2] == "fits"]
-    chosen = max(fitting, key=lambda x: x[1]) if fitting else min(ranked, key=lambda x: x[1])
+    chosen = (
+        max(fitting, key=lambda x: x[1]) if fitting else min(ranked, key=lambda x: x[1])
+    )
     name, size, fit = chosen
     quant = _quant_from_name(name)
     primary, categories = classify_hf(repo, desc or (curated or {}).get("desc", ""))
@@ -674,7 +690,10 @@ def _sort_modules(modules: list[dict[str, Any]]) -> list[dict[str, Any]]:
     order = {"fits": 0, "tight": 1, "too_large": 2, "unknown": 3}
     return sorted(
         modules,
-        key=lambda m: (order.get(m.get("fit", "unknown"), 3), -int(m.get("downloads") or 0)),
+        key=lambda m: (
+            order.get(m.get("fit", "unknown"), 3),
+            -int(m.get("downloads") or 0),
+        ),
     )
 
 
@@ -789,7 +808,9 @@ def recommendations(preset: str = "") -> dict[str, Any]:
         "system": system,
         "presets": results,
         "checked_at": int(time.time()),
-        "source": "live" if any(r.get("source") == "live" for r in results) else "curated",
+        "source": "live"
+        if any(r.get("source") == "live" for r in results)
+        else "curated",
     }
 
 
@@ -868,7 +889,9 @@ def _hf_top_gguf(limit: int = 20) -> list[dict[str, Any]]:
     return out
 
 
-def _refresh_scan_fit(modules: list[dict[str, Any]], system: dict[str, Any]) -> list[dict[str, Any]]:
+def _refresh_scan_fit(
+    modules: list[dict[str, Any]], system: dict[str, Any]
+) -> list[dict[str, Any]]:
     refreshed = []
     for module in modules:
         copy = dict(module)
@@ -879,7 +902,9 @@ def _refresh_scan_fit(modules: list[dict[str, Any]], system: dict[str, Any]) -> 
     return refreshed
 
 
-def _scan_curated(system: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def _scan_curated(
+    system: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     top: list[dict[str, Any]] = []
     largest: list[dict[str, Any]] = []
     for entry in _SCAN_CURATED:
@@ -900,8 +925,12 @@ def _scan_curated(system: dict[str, Any]) -> tuple[list[dict[str, Any]], list[di
         if big_mod:
             big_mod["size_gb"] = round(float(biggest[1]), 2)
             largest.append(big_mod)
-    top.sort(key=lambda m: (-int(m.get("downloads") or 0), -float(m.get("size_gb") or 0)))
-    largest.sort(key=lambda m: (-float(m.get("size_gb") or 0), -int(m.get("downloads") or 0)))
+    top.sort(
+        key=lambda m: (-int(m.get("downloads") or 0), -float(m.get("size_gb") or 0))
+    )
+    largest.sort(
+        key=lambda m: (-float(m.get("size_gb") or 0), -int(m.get("downloads") or 0))
+    )
     return top[:_SCAN_ROWS], largest[:_SCAN_ROWS]
 
 
@@ -929,6 +958,7 @@ def scan_hf(refresh: bool = False) -> dict[str, Any]:
     except Exception:  # noqa: BLE001
         candidates = []
     if candidates:
+
         def inspect(item: dict[str, Any]):
             repo = item["repo"]
             try:
@@ -960,8 +990,12 @@ def scan_hf(refresh: bool = False) -> dict[str, Any]:
         if top:
             source = "live"
 
-    top.sort(key=lambda m: (-int(m.get("downloads") or 0), -float(m.get("size_gb") or 0)))
-    largest.sort(key=lambda m: (-float(m.get("size_gb") or 0), -int(m.get("downloads") or 0)))
+    top.sort(
+        key=lambda m: (-int(m.get("downloads") or 0), -float(m.get("size_gb") or 0))
+    )
+    largest.sort(
+        key=lambda m: (-float(m.get("size_gb") or 0), -int(m.get("downloads") or 0))
+    )
     top = top[:_SCAN_ROWS]
     largest = largest[:_SCAN_ROWS]
     if not top or not largest:

@@ -111,7 +111,7 @@ def normalize_model_ref(raw: str) -> str:
             raise ValueError(
                 "Use hf.co/owner/repo:Q4_K_M (no spaces or shell characters)."
             )
-        body = text[len("hf.co/"):]
+        body = text[len("hf.co/") :]
         parts = body.split(":", 1)
         repo_parts = [p for p in parts[0].strip("/").split("/") if p]
         if len(repo_parts) < 2 or not all(_REPO_PART.fullmatch(p) for p in repo_parts):
@@ -172,20 +172,76 @@ def _hf_item(
 
 
 _HF_CURATED: list[dict[str, Any]] = [
-    _hf_item("bartowski/Llama-3.2-1B-Instruct-GGUF", quant="Q4_K_M", desc="Llama 3.2 1B — tiny and fast"),
-    _hf_item("bartowski/Llama-3.2-3B-Instruct-GGUF", quant="Q4_K_M", desc="Llama 3.2 3B — fast general chat"),
-    _hf_item("Qwen/Qwen2.5-3B-Instruct-GGUF", quant="Q4_K_M", desc="Qwen 2.5 3B — balanced chat"),
-    _hf_item("TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF", quant="Q4_K_M", desc="TinyLlama 1.1B — CPU-friendly chat"),
-    _hf_item("Qwen/Qwen2.5-Coder-7B-Instruct-GGUF", quant="Q4_K_M", desc="Qwen 2.5 Coder 7B — coding"),
-    _hf_item("bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF", quant="Q4_K_M", desc="Qwen 2.5 Coder 1.5B — small coding model"),
-    _hf_item("bartowski/deepseek-coder-6.7b-instruct-GGUF", quant="Q4_K_M", desc="DeepSeek Coder 6.7B — coding"),
-    _hf_item("bartowski/Llama-3.2-11B-Vision-Instruct-GGUF", quant="Q4_K_M", desc="Llama 3.2 11B Vision — images (large)"),
-    _hf_item("lmstudio-community/gemma-3-4b-it-GGUF", quant="Q4_K_M", desc="Gemma 3 4B — multimodal chat"),
-    _hf_item("bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", quant="Q4_K_M", desc="Llama 3.1 8B — general assistant"),
-    _hf_item("bartowski/Mistral-7B-Instruct-v0.3-GGUF", quant="Q4_K_M", desc="Mistral 7B — general chat"),
-    _hf_item("bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF", quant="Q4_K_M", desc="DeepSeek R1 7B — reasoning"),
-    _hf_item("bartowski/Phi-4-mini-instruct-GGUF", quant="Q4_K_M", desc="Phi-4 mini — compact reasoning"),
-    _hf_item("nomic-ai/nomic-embed-text-v1.5-GGUF", quant="F16", desc="Nomic Embed Text v1.5 — embeddings for memory and RAG"),
+    _hf_item(
+        "bartowski/Llama-3.2-1B-Instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Llama 3.2 1B — tiny and fast",
+    ),
+    _hf_item(
+        "bartowski/Llama-3.2-3B-Instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Llama 3.2 3B — fast general chat",
+    ),
+    _hf_item(
+        "Qwen/Qwen2.5-3B-Instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Qwen 2.5 3B — balanced chat",
+    ),
+    _hf_item(
+        "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+        quant="Q4_K_M",
+        desc="TinyLlama 1.1B — CPU-friendly chat",
+    ),
+    _hf_item(
+        "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Qwen 2.5 Coder 7B — coding",
+    ),
+    _hf_item(
+        "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Qwen 2.5 Coder 1.5B — small coding model",
+    ),
+    _hf_item(
+        "bartowski/deepseek-coder-6.7b-instruct-GGUF",
+        quant="Q4_K_M",
+        desc="DeepSeek Coder 6.7B — coding",
+    ),
+    _hf_item(
+        "bartowski/Llama-3.2-11B-Vision-Instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Llama 3.2 11B Vision — images (large)",
+    ),
+    _hf_item(
+        "lmstudio-community/gemma-3-4b-it-GGUF",
+        quant="Q4_K_M",
+        desc="Gemma 3 4B — multimodal chat",
+    ),
+    _hf_item(
+        "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Llama 3.1 8B — general assistant",
+    ),
+    _hf_item(
+        "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+        quant="Q4_K_M",
+        desc="Mistral 7B — general chat",
+    ),
+    _hf_item(
+        "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+        quant="Q4_K_M",
+        desc="DeepSeek R1 7B — reasoning",
+    ),
+    _hf_item(
+        "bartowski/Phi-4-mini-instruct-GGUF",
+        quant="Q4_K_M",
+        desc="Phi-4 mini — compact reasoning",
+    ),
+    _hf_item(
+        "nomic-ai/nomic-embed-text-v1.5-GGUF",
+        quant="F16",
+        desc="Nomic Embed Text v1.5 — embeddings for memory and RAG",
+    ),
 ]
 _HF_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
 _HF_TTL = 300.0
@@ -195,42 +251,78 @@ _HF_LOCK = threading.Lock()
 # Hugging Face's file tree at build time.
 _CURATED_SIZES: dict[str, dict[str, float]] = {
     "bartowski/Llama-3.2-1B-Instruct-GGUF": {
-        "Q4_K_M": 0.81, "Q4_K_S": 0.78, "Q5_K_M": 0.91, "Q8_0": 1.32, "F16": 2.48,
+        "Q4_K_M": 0.81,
+        "Q4_K_S": 0.78,
+        "Q5_K_M": 0.91,
+        "Q8_0": 1.32,
+        "F16": 2.48,
     },
     "bartowski/Llama-3.2-3B-Instruct-GGUF": {
-        "Q4_K_M": 2.02, "Q4_K_S": 1.93, "Q5_K_M": 2.32, "Q8_0": 3.42, "F16": 6.43,
+        "Q4_K_M": 2.02,
+        "Q4_K_S": 1.93,
+        "Q5_K_M": 2.32,
+        "Q8_0": 3.42,
+        "F16": 6.43,
     },
     "Qwen/Qwen2.5-3B-Instruct-GGUF": {
-        "Q4_K_M": 2.1, "Q5_K_M": 2.44, "Q8_0": 3.62,
+        "Q4_K_M": 2.1,
+        "Q5_K_M": 2.44,
+        "Q8_0": 3.62,
     },
     "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF": {
-        "Q4_K_M": 0.67, "Q4_K_S": 0.64, "Q5_K_M": 0.78, "Q8_0": 1.17,
+        "Q4_K_M": 0.67,
+        "Q4_K_S": 0.64,
+        "Q5_K_M": 0.78,
+        "Q8_0": 1.17,
     },
     "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF": {
-        "Q4_K_M": 9.36, "Q5_K_M": 10.88, "Q8_0": 16.2,
+        "Q4_K_M": 9.36,
+        "Q5_K_M": 10.88,
+        "Q8_0": 16.2,
     },
     "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF": {
-        "Q4_K_M": 0.99, "Q4_K_S": 0.94, "Q5_K_M": 1.13, "Q8_0": 1.65, "F16": 3.09,
+        "Q4_K_M": 0.99,
+        "Q4_K_S": 0.94,
+        "Q5_K_M": 1.13,
+        "Q8_0": 1.65,
+        "F16": 3.09,
     },
     "lmstudio-community/gemma-3-4b-it-GGUF": {
-        "Q4_K_M": 2.49, "Q8_0": 4.13,
+        "Q4_K_M": 2.49,
+        "Q8_0": 4.13,
     },
     "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF": {
-        "Q4_K_M": 4.92, "Q4_K_S": 4.69, "Q5_K_M": 5.73, "Q8_0": 8.54,
+        "Q4_K_M": 4.92,
+        "Q4_K_S": 4.69,
+        "Q5_K_M": 5.73,
+        "Q8_0": 8.54,
     },
     "bartowski/Mistral-7B-Instruct-v0.3-GGUF": {
-        "Q4_K_M": 4.37, "Q4_K_S": 4.14, "Q5_K_M": 5.14, "Q8_0": 7.7,
+        "Q4_K_M": 4.37,
+        "Q4_K_S": 4.14,
+        "Q5_K_M": 5.14,
+        "Q8_0": 7.7,
     },
     "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF": {
-        "Q4_K_M": 4.68, "Q4_K_S": 4.46, "Q5_K_M": 5.44, "Q8_0": 8.1, "F16": 15.24,
+        "Q4_K_M": 4.68,
+        "Q4_K_S": 4.46,
+        "Q5_K_M": 5.44,
+        "Q8_0": 8.1,
+        "F16": 15.24,
     },
     "nomic-ai/nomic-embed-text-v1.5-GGUF": {
-        "Q4_K_M": 0.08, "Q4_K_S": 0.08, "Q5_K_M": 0.1, "Q8_0": 0.15, "F16": 0.27,
+        "Q4_K_M": 0.08,
+        "Q4_K_S": 0.08,
+        "Q5_K_M": 0.1,
+        "Q8_0": 0.15,
+        "F16": 0.27,
     },
 }
 for _entry in _HF_CURATED:
     _entry["sizes_gb"] = dict(_CURATED_SIZES.get(_entry["repo"], {}))
-    _entry["size_gb"] = _entry["sizes_gb"].get((_entry.get("quant") or "Q4_K_M").upper())
+    _entry["size_gb"] = _entry["sizes_gb"].get(
+        (_entry.get("quant") or "Q4_K_M").upper()
+    )
 del _entry
 
 _QUANT_PATH_RE = re.compile(
@@ -415,7 +507,8 @@ def search_hf(query: str = "", category: str = "") -> dict[str, Any]:
     facets = category_facets(models)
     if cat and cat not in ("all", "strata"):
         models = [
-            m for m in models
+            m
+            for m in models
             if cat in (m.get("categories") or [m.get("category", "")])
             or m.get("category") == cat
         ]
@@ -443,9 +536,7 @@ def _snapshot(job: dict[str, Any]) -> dict[str, Any]:
 
 def _prune_locked() -> None:
     finished = [
-        jid
-        for jid in _ORDER
-        if jid in _JOBS and _JOBS[jid].get("state") not in _ACTIVE
+        jid for jid in _ORDER if jid in _JOBS and _JOBS[jid].get("state") not in _ACTIVE
     ]
     for jid in finished[:-8]:
         _JOBS.pop(jid, None)

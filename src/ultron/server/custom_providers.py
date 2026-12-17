@@ -75,7 +75,9 @@ def _clean_base_url(value: Any) -> str:
     if not parsed.netloc or not parsed.hostname:
         raise ValueError("'base_url' must include a host")
     if parsed.username or parsed.password:
-        raise ValueError("'base_url' must not contain credentials; use the API key field")
+        raise ValueError(
+            "'base_url' must not contain credentials; use the API key field"
+        )
     if parsed.query or parsed.fragment:
         raise ValueError("'base_url' must not include a query string or fragment")
     url = raw.rstrip("/")
@@ -178,7 +180,9 @@ def _write_providers(providers: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"providers": providers}
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+    tmp.write_text(
+        json.dumps(payload, indent=2, sort_keys=False) + "\n", encoding="utf-8"
+    )
     try:
         os.chmod(tmp, 0o600)
     except OSError:
@@ -202,9 +206,7 @@ def upsert_provider(payload: dict[str, Any]) -> dict[str, Any]:
     requested_id = str(payload.get("id") or "").strip().lower()
     if requested_id:
         if not _SLUG_RE.fullmatch(requested_id):
-            raise ValueError(
-                "'id' must be 1-32 lowercase letters, numbers, '-' or '_'"
-            )
+            raise ValueError("'id' must be 1-32 lowercase letters, numbers, '-' or '_'")
         provider_id = requested_id
     else:
         provider_id = _slugify(name)
@@ -212,12 +214,15 @@ def upsert_provider(payload: dict[str, Any]) -> dict[str, Any]:
         if provider_id in existing_ids:
             base_slug = provider_id
             for suffix in range(2, MAX_PROVIDERS + 2):
-                candidate = f"{base_slug[: 31]}-{suffix}"
+                candidate = f"{base_slug[:31]}-{suffix}"
                 if candidate not in existing_ids:
                     provider_id = candidate
                     break
 
-    if not any(p["id"] == provider_id for p in providers) and len(providers) >= MAX_PROVIDERS:
+    if (
+        not any(p["id"] == provider_id for p in providers)
+        and len(providers) >= MAX_PROVIDERS
+    ):
         raise ValueError(f"At most {MAX_PROVIDERS} custom providers are allowed")
 
     now = int(time.time())

@@ -84,7 +84,9 @@ def test_presets_fall_back_to_curated_when_offline(monkeypatch):
     monkeypatch.setattr(
         model_presets.httpx,
         "get",
-        lambda *a, **k: (_ for _ in ()).throw(model_presets.httpx.ConnectError("offline")),
+        lambda *a, **k: (_ for _ in ()).throw(
+            model_presets.httpx.ConnectError("offline")
+        ),
     )
     monkeypatch.setattr(model_presets, "system_profile", lambda: _system())
     result = model_presets.recommendations("gemini-neon")
@@ -99,12 +101,16 @@ def test_presets_fall_back_to_curated_when_offline(monkeypatch):
     assert preset["warning"]
     assert preset["modules"]
     assert all(m["model"].startswith("hf.co/") for m in preset["modules"])
-    assert all(m["fit"] in {"fits", "tight", "too_large", "unknown"} for m in preset["modules"])
+    assert all(
+        m["fit"] in {"fits", "tight", "too_large", "unknown"} for m in preset["modules"]
+    )
     recommended = preset["recommended"]
     assert recommended and all(m["fit"] == "fits" for m in recommended)
     assert preset["recommended_count"] == len(recommended)
     fits = [m for m in preset["modules"] if m["fit"] == "fits"]
-    assert [m["repo"] for m in preset["modules"][: len(fits)]] == [m["repo"] for m in fits]
+    assert [m["repo"] for m in preset["modules"][: len(fits)]] == [
+        m["repo"] for m in fits
+    ]
 
 
 def test_recommendations_live_search_builds_modules(monkeypatch):
@@ -152,7 +158,9 @@ def test_new_big_name_presets_fall_back_to_honest_curated_matches(monkeypatch):
     monkeypatch.setattr(
         model_presets.httpx,
         "get",
-        lambda *a, **k: (_ for _ in ()).throw(model_presets.httpx.ConnectError("offline")),
+        lambda *a, **k: (_ for _ in ()).throw(
+            model_presets.httpx.ConnectError("offline")
+        ),
     )
     monkeypatch.setattr(model_presets, "system_profile", lambda: _system())
     expectations = {
@@ -173,8 +181,13 @@ def test_new_big_name_presets_fall_back_to_honest_curated_matches(monkeypatch):
             assert part in preset["note"]
         assert preset["modules"]
         assert all(m["model"].startswith("hf.co/") for m in preset["modules"])
-        assert all(m["url"].startswith("https://huggingface.co/") for m in preset["modules"])
-        assert all(m["fit"] in {"fits", "tight", "too_large", "unknown"} for m in preset["modules"])
+        assert all(
+            m["url"].startswith("https://huggingface.co/") for m in preset["modules"]
+        )
+        assert all(
+            m["fit"] in {"fits", "tight", "too_large", "unknown"}
+            for m in preset["modules"]
+        )
 
 
 def test_astra_6_3_preset_honestly_returns_closest_community_uploads(monkeypatch):
@@ -222,10 +235,14 @@ def test_model_presets_endpoint(monkeypatch):
     monkeypatch.setattr(
         model_presets.httpx,
         "get",
-        lambda *a, **k: (_ for _ in ()).throw(model_presets.httpx.ConnectError("offline")),
+        lambda *a, **k: (_ for _ in ()).throw(
+            model_presets.httpx.ConnectError("offline")
+        ),
     )
     monkeypatch.setattr(model_presets, "system_profile", lambda: _system())
-    client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
+    client = TestClient(
+        create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+    )
     resp = client.get("/v1/models/presets?preset=gemini-neon")
     assert resp.status_code == 200
     body = resp.json()
@@ -242,7 +259,9 @@ def test_scan_hf_offline_returns_top_and_largest_curated(monkeypatch):
     monkeypatch.setattr(
         model_presets.httpx,
         "get",
-        lambda *a, **k: (_ for _ in ()).throw(model_presets.httpx.ConnectError("offline")),
+        lambda *a, **k: (_ for _ in ()).throw(
+            model_presets.httpx.ConnectError("offline")
+        ),
     )
     monkeypatch.setattr(model_presets, "system_profile", lambda: _system())
     result = model_presets.scan_hf()
@@ -304,10 +323,14 @@ def test_hf_scan_endpoint(monkeypatch):
     monkeypatch.setattr(
         model_presets.httpx,
         "get",
-        lambda *a, **k: (_ for _ in ()).throw(model_presets.httpx.ConnectError("offline")),
+        lambda *a, **k: (_ for _ in ()).throw(
+            model_presets.httpx.ConnectError("offline")
+        ),
     )
     monkeypatch.setattr(model_presets, "system_profile", lambda: _system())
-    client = TestClient(create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama"))
+    client = TestClient(
+        create_app(_fake_engine(), "qwen2.5:1.5b", engine_name="ollama")
+    )
     resp = client.get("/v1/models/hf/scan")
     assert resp.status_code == 200
     body = resp.json()

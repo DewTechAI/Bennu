@@ -135,13 +135,17 @@ def apply_thinking_level(req: Any) -> dict[str, Any]:
             if text.strip():
                 last_user = message
                 break
-    source_text = str(getattr(last_user, "content", "") or "") if last_user is not None else ""
+    source_text = (
+        str(getattr(last_user, "content", "") or "") if last_user is not None else ""
+    )
     level = resolve_level(requested, source_text)
     if level is None:
         return base
 
     req.temperature, req.max_tokens = adjust_params(
-        level, float(getattr(req, "temperature", 0.7)), int(getattr(req, "max_tokens", 1024))
+        level,
+        float(getattr(req, "temperature", 0.7)),
+        int(getattr(req, "max_tokens", 1024)),
     )
     directive = _DIRECTIVES.get(level, "")
     if directive and last_user is not None:

@@ -1436,7 +1436,10 @@ def _unwrap_engines(engine: Any, depth: int = 0) -> list[Any]:
 def _ollama_host(app) -> str | None:
     """Find the Ollama backend host, including inside wrapper engines."""
     for eng in _unwrap_engines(getattr(app.state, "engine", None)):
-        if getattr(eng, "engine_id", "") == "ollama" or "ollama" in type(eng).__name__.lower():
+        if (
+            getattr(eng, "engine_id", "") == "ollama"
+            or "ollama" in type(eng).__name__.lower()
+        ):
             host = (
                 getattr(eng, "_host", None)
                 or getattr(eng, "host", None)
@@ -1454,7 +1457,10 @@ def _ollama_host(app) -> str | None:
 
 def _has_ollama_engine(app) -> bool:
     for eng in _unwrap_engines(getattr(app.state, "engine", None)):
-        if getattr(eng, "engine_id", "") == "ollama" or "ollama" in type(eng).__name__.lower():
+        if (
+            getattr(eng, "engine_id", "") == "ollama"
+            or "ollama" in type(eng).__name__.lower()
+        ):
             return True
     return False
 
@@ -1721,11 +1727,11 @@ def _cloud_key_status() -> dict[str, bool]:
     return {name: bool(loaded.get(name)) for name in sorted(names)}
 
 
-async def _set_cloud_key(
-    request: Request, key_name: str, value: str
-) -> dict[str, Any]:
+async def _set_cloud_key(request: Request, key_name: str, value: str) -> dict[str, Any]:
     if key_name not in _CLOUD_KEY_NAMES:
-        raise HTTPException(status_code=400, detail=f"Unsupported cloud key: {key_name}")
+        raise HTTPException(
+            status_code=400, detail=f"Unsupported cloud key: {key_name}"
+        )
     value = value.strip()
     keys = _read_cloud_keys_file()
     if value:
@@ -1819,7 +1825,9 @@ async def save_custom_provider(request: Request):
     submitted: dict[str, str] | None = None
     if api_key:
         if any(ch in api_key for ch in ("\r", "\n")):
-            raise HTTPException(status_code=400, detail="'api_key' contains invalid characters")
+            raise HTTPException(
+                status_code=400, detail="'api_key' contains invalid characters"
+            )
         keys = _read_cloud_keys_file()
         keys[key_name] = api_key
         _write_cloud_keys_file(keys)
@@ -1885,6 +1893,7 @@ def _openrouter_price(value: Any) -> float | None:
 
 async def _fetch_openrouter_models_live() -> list[dict[str, Any]]:
     import httpx as _httpx
+
     from ultron.server.cloud_router import _load_keys
 
     api_key = _load_keys().get("OPENROUTER_API_KEY", "")
@@ -1916,9 +1925,7 @@ async def _fetch_openrouter_models_live() -> list[dict[str, Any]]:
         completion_price = _openrouter_price(pricing.get("completion"))
         request_price = _openrouter_price(pricing.get("request"))
         prices = (prompt_price, completion_price, request_price)
-        free = any(p is not None for p in prices) and all(
-            (p or 0) == 0 for p in prices
-        )
+        free = any(p is not None for p in prices) and all((p or 0) == 0 for p in prices)
         models.append(
             {
                 "id": mid,

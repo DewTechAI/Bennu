@@ -32,9 +32,9 @@ from ultron.server import assistant_prefs
 
 logger = logging.getLogger(__name__)
 
-WORKSPACE = Path(
-    os.environ.get("ULTRON_WORKSPACE", "~/UltronWorkspace")
-).expanduser().resolve()
+WORKSPACE = (
+    Path(os.environ.get("ULTRON_WORKSPACE", "~/UltronWorkspace")).expanduser().resolve()
+)
 
 
 def _fn(
@@ -300,7 +300,9 @@ def _type_text(text: str) -> str:
     # X11 / XWayland focused window? On GNOME Wayland xdotool cannot see which
     # Wayland window is focused, so synthetic keys could land in a stale X11
     # window; use the clipboard fallback there instead of guessing.
-    on_wayland = bool(env.get("WAYLAND_DISPLAY")) or env.get("XDG_SESSION_TYPE") == "wayland"
+    on_wayland = (
+        bool(env.get("WAYLAND_DISPLAY")) or env.get("XDG_SESSION_TYPE") == "wayland"
+    )
     if not on_wayland and shutil.which("xdotool") and env.get("DISPLAY"):
         focused = ""
         try:
@@ -317,7 +319,15 @@ def _type_text(text: str) -> str:
         if focused and "guard window" not in focused.lower():
             try:
                 r = subprocess.run(
-                    ["xdotool", "type", "--delay", "12", "--clearmodifiers", "--", text],
+                    [
+                        "xdotool",
+                        "type",
+                        "--delay",
+                        "12",
+                        "--clearmodifiers",
+                        "--",
+                        text,
+                    ],
                     capture_output=True,
                     text=True,
                     timeout=30,
@@ -333,7 +343,9 @@ def _type_text(text: str) -> str:
             "This desktop doesn't let apps type into other windows directly, so I copied the "
             "text to your clipboard — press Ctrl+V to paste it."
         )
-    return "I couldn't type into the active window or reach the clipboard on this desktop."
+    return (
+        "I couldn't type into the active window or reach the clipboard on this desktop."
+    )
 
 
 # -- messaging ------------------------------------------------------------------
@@ -405,7 +417,9 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
             return f"I can't write that file: {exc}."
         if p.exists():
             try:
-                if p.read_text(encoding="utf-8", errors="replace").rstrip("\n") == content.rstrip("\n"):
+                if p.read_text(encoding="utf-8", errors="replace").rstrip(
+                    "\n"
+                ) == content.rstrip("\n"):
                     return f"{_show(p)} already has that exact code ({_lines(content)} lines)."
             except Exception:
                 pass
@@ -477,12 +491,14 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
                     return f"I couldn't send that email: {exc}"
                 return f"Sent the email to {to}."
             return {
-                "confirm": f"I'm about to email {to}: \"{text[:200]}\". Say yes to send it, or cancel.",
+                "confirm": f'I\'m about to email {to}: "{text[:200]}". Say yes to send it, or cancel.',
                 "action": "send_message",
                 "args": {"channel": "email", "to": to, "text": text},
             }
 
-        if channel == "telegram" or (channel == "auto" and _telegram_token() and _telegram_chat(to)):
+        if channel == "telegram" or (
+            channel == "auto" and _telegram_token() and _telegram_chat(to)
+        ):
             if assistant_prefs.online_messaging_mode() == "block":
                 return (
                     "Online messaging is blocked in Settings → Permissions. "
@@ -499,7 +515,7 @@ def run(name: str, args: dict[str, Any], said: str) -> Any:
                 except Exception as exc:
                     return f"I couldn't send that Telegram message: {exc}"
             return {
-                "confirm": f"I'm about to send a Telegram message to {chat}: \"{text[:200]}\". "
+                "confirm": f'I\'m about to send a Telegram message to {chat}: "{text[:200]}". '
                 "Say yes to send it, or cancel.",
                 "action": "send_message",
                 "args": {"channel": "telegram", "chat": chat, "text": text},
@@ -550,9 +566,7 @@ def execute(action: str, args: dict[str, Any]) -> str:
 
     if action == "send_message":
         if assistant_prefs.online_messaging_mode() == "block":
-            return (
-                "Online messaging is blocked in Settings → Permissions, so I didn't send it."
-            )
+            return "Online messaging is blocked in Settings → Permissions, so I didn't send it."
         channel = args.get("channel", "")
         if channel == "email":
             from ultron.server import ultron_brain
